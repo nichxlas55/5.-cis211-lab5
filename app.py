@@ -107,6 +107,17 @@ with col2:
 # TODO 6 - Step 8: Build and display the menu table from the menu dictionary.
 # Add a clearly labeled fictional sample-sales chart controlled by show_chart.
 
+st.header("Bakery Menu")
+
+menu_data = {
+    "Product": list(menu.keys()),
+    "Price": list(menu.values())
+}
+
+menu_df = pd.DataFrame(menu_data)
+
+st.dataframe(menu_df, hide_index=True)
+
 
 # TODO 7 - Step 9: Add a Check quote button.
 # Warn if customer_name is blank or spaces only. Otherwise show a check message.
