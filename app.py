@@ -3,7 +3,7 @@
 # Add at least THREE explanatory comments of your own.
 
 import streamlit as st
-
+import pandas as pd
 # Supplied data: keep these products, prices and sample counts unchanged.
 menu = {
     "cupcake": 3.75,
@@ -122,6 +122,14 @@ st.dataframe(menu_df, hide_index=True)
 # TODO 7 - Step 9: Add a Check quote button.
 # Warn if customer_name is blank or spaces only. Otherwise show a check message.
 # Do not claim that an order was saved, submitted or paid for.
+
+if st.button("Check quote"):
+    if customer_name.strip() == "":
+        st.warning("Please enter your name before checking your quote.")
+    else:
+        st.success(f"Quote prepared for {customer_name.strip()}!")
+
+        st.info("This app does not save orders or accept payments.")
 
 
 # TODO 8: Test, add your own comments and remove the starter info message.
