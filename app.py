@@ -68,6 +68,18 @@ with st.sidebar:
 # Call your functions. Calculate discount_amount, delivery_fee and total.
 # Pickup costs 0; Delivery uses shipping_fee(subtotal).
 
+unit_price = menu[product]
+subtotal = unit_price * quantity
+
+discounted_subtotal = apply_discount(subtotal)
+discount_amount = round(subtotal - discounted_subtotal, 2)
+
+if fulfillment == "Pickup":
+    delivery_fee = 0.0
+else:
+    delivery_fee = shipping_fee(subtotal)
+
+total = round(discounted_subtotal + delivery_fee, 2)
 
 # TODO 5 - Step 7: Show the quote in two columns with dollars to 2 decimals.
 # Include product, quantity, unit price, fulfillment, subtotal, discount,
