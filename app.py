@@ -85,6 +85,24 @@ total = round(discounted_subtotal + delivery_fee, 2)
 # Include product, quantity, unit price, fulfillment, subtotal, discount,
 # delivery fee and final total. Keep this outside the button block.
 
+st.header("Current quote")
+
+col1, col2 = st.columns(2)
+
+with col1:
+    st.subheader("Order details")
+    st.write("Product:", product.title())
+    st.write("Quantity:", quantity)
+    st.write(f"Unit price: ${unit_price:.2f}")
+    st.write("Fulfillment:", fulfillment)
+
+with col2:
+    st.subheader("Amounts")
+    st.write(f"Original item subtotal: ${subtotal:.2f}")
+    st.write(f"Discount amount: ${discount_amount:.2f}")
+    st.write(f"Delivery fee: ${delivery_fee:.2f}")
+    st.metric("Final total", f"${total:.2f}")
+
 
 # TODO 6 - Step 8: Build and display the menu table from the menu dictionary.
 # Add a clearly labeled fictional sample-sales chart controlled by show_chart.
